@@ -3,6 +3,8 @@ package bibliotech.cadastro;
 import java.util.*;
 import bibliotech.armazenamento.DadosLivros;
 import bibliotech.armazenamento.DadosUsers;
+import bibliotech.menu.Menu;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -24,7 +26,10 @@ public class Biblioteca extends Cadastrar {
         BIOGRAFIA,
         DRAMA,
         SUSPENSE,
-        MANGA
+        MANGA,
+        LITERATURA,
+        FICCAO,
+        FANTASIA
     }
 
     public static void acervo(){
@@ -32,38 +37,47 @@ public class Biblioteca extends Cadastrar {
         Biblioteca bio = new Biblioteca();
         if(DadosLivros.getDataLivro().isEmpty()){
             System.out.println("@@@ Nenhum Livro adicionado @@@");
-            System.out.println("""
-                    Voce deseja adicionar um livro ?
-                    [1] - Sim
-                    [2] - Não
-                    """);
-            int choice = sc.nextInt();
-            if (choice==1) { bio.add();}
-            else if (choice == 2) { sc.close(); }
-            else {
-                System.out.println("Valor invalidado, tente Novamente !!!");
-                acervo();
+            if (DadosUsers.getDataPessoa().get(CadUsuario.getEmailUsuario()).get(3).equals(DadosUsers.nivelAcesso.ROOT)){ // Essa verificação o sistena verificará se o usuario é admin para mostrar a opção para o usuario.
+                System.out.println("""
+                        Voce deseja adicionar um livro ?
+                        [1] - Sim
+                        [2] - Não
+                        """);
+                int choice = sc.nextInt();
+                if (choice==1) bio.add();
+                else if (choice == 2) System.out.println("Até a proxima !!!");
+                else {
+                    System.out.println("Valor invalidado, tente Novamente !!!");
+                    acervo();
+                }
+            }else {
+                System.out.println("!!!! Volte Mais Tarde !!!!");
             }
         }else {
-            System.out.println(" id  |  Titulo  |    Autor    |   Gênero     |   Codigo   |  ano  | Quantidade  | Status ");
+            String formato = "%-4s | %-22s | %-28s | %-12s | %-8s | %-5s | %-10s | %-12s%n";
+
+            System.out.printf(formato, "ID", "Título", "Autor", "Gênero", "Código", "Ano", "Quantidade", "Status");
+            System.out.println("-".repeat(120));
             ArrayList<String> nameBook = new ArrayList<>();
             Spliterator<String> nomesDados = DadosLivros.getDataLivro().keySet().spliterator();
             nomesDados.forEachRemaining(nomes -> {nameBook.add(nomes);});
             for (int i = 0; i < DadosLivros.getDataLivro().size(); i++) {
-                System.out.printf("     %d      |     %s      |     %s      |     %s      |     %s      |     %s      |     %s      |     %s%n      ",i,nameBook.get(i),DadosLivros.getDataLivro().get(nameBook.get(i)).getFirst(),DadosLivros.getDataLivro().get(nameBook.get(i)).get(1),DadosLivros.getDataLivro().get(nameBook.get(i)).get(2),DadosLivros.getDataLivro().get(nameBook.get(i)).get(3),DadosLivros.getDataLivro().get(nameBook.get(i)).get(4),Integer.parseInt(DadosLivros.getDataLivro().get(nameBook.get(i)).get(4)) == 0 ? "Indisponível":"Disponível");
+                System.out.printf(formato,i,nameBook.get(i),DadosLivros.getDataLivro().get(nameBook.get(i)).getFirst(),DadosLivros.getDataLivro().get(nameBook.get(i)).get(1),DadosLivros.getDataLivro().get(nameBook.get(i)).get(2),DadosLivros.getDataLivro().get(nameBook.get(i)).get(3),DadosLivros.getDataLivro().get(nameBook.get(i)).get(4),Integer.parseInt(DadosLivros.getDataLivro().get(nameBook.get(i)).get(4)) == 0 ? "Indisponível":"Disponível");
             }
+            System.out.println("""
+                                  
+                    --------- Solicitar Empretismo ---------
+                    [y] - Sim
+                    [n] - Não
+                    ----------------------------------------
+                    
+                    """);
+            String choice = sc.next().toLowerCase();
+
+            if (choice.equals("y")) emprestimo();
+            else if (choice.equals("n")) System.out.println("Acervo Finalizado !!!");
+            else System.out.println("Opção não reconhecida !!!");
         }
-
-        System.out.println("""                
-                --------- Solicitar Empretismo ---------
-                [y] - Sim
-                [n] - Não
-                """);
-        String choice = sc.next().toLowerCase();
-
-        if (choice.equals("y")) emprestimo();
-        else if (choice.equals("n")) System.out.println("Acervo Finalizado !!!");
-        else System.out.println("Opção não reconhecida !!!");
     }
 
     @Override
@@ -86,6 +100,9 @@ public class Biblioteca extends Cadastrar {
                     [7] - DRAMA
                     [8] - SUSPENSE
                     [9] - MANGA
+                    [10] - LITERATURA
+                    [11] - FICCAO
+                    [12] - FANTASIA
             """);
             int escolha = sc.nextInt();
             switch (escolha){
@@ -98,6 +115,9 @@ public class Biblioteca extends Cadastrar {
                 case 7 -> genero = Genero.DRAMA;
                 case 8 -> genero = Genero.SUSPENSE;
                 case 9 -> genero = Genero.MANGA;
+                case 10 -> genero = Genero.LITERATURA;
+                case 11 -> genero = Genero.FICCAO;
+                case 12 -> genero = Genero.FANTASIA;
                 default -> System.out.println("Informe um valor valido");
             }
             if(genero != null) break; // verificação de quebra do while
@@ -115,13 +135,7 @@ public class Biblioteca extends Cadastrar {
         DadosLivros.getDataLivro().get(nomeLivro).add(codigo.toUpperCase());
         DadosLivros.getDataLivro().get(nomeLivro).add(ano);
         DadosLivros.getDataLivro().get(nomeLivro).add(quantidade);
-        if(DadosLivros.getDataLivro().get(nomeLivro).get(4).equals("0")){
-            String status = "Indisponivel";
-            DadosLivros.getDataLivro().get(nomeLivro).add(status);
-        }else {
-            String status = "Disponivel";
-            DadosLivros.getDataLivro().get(nomeLivro).add(status);
-        }
+        
         System.out.println("\n\nLivro Adicionado com Sucesso !!!\n\n");
     }
 
@@ -168,46 +182,59 @@ public class Biblioteca extends Cadastrar {
                 for (int i = 0; i < DadosLivros.getDataLivro().get(buscar).size(); i++) {
                     System.out.printf(" %s  |    %s |     %s    |   %s     |   %s   |  %s%n",buscar,DadosLivros.getDataLivro().get(buscar).getFirst(), DadosLivros.getDataLivro().get(buscar).get(1),DadosLivros.getDataLivro().get(buscar).get(2),DadosLivros.getDataLivro().get(buscar).get(3),DadosLivros.getDataLivro().get(buscar).get(4));
                 }
-            }
-            System.out.println("""
-                    O que voce deseja alterar nos dados do livro:
-                    [t] - Titulo
-                    [a] - Autor
-                    [g] - Genero
-                    [y] - Ano
-                    [q] - Quantidade
-                    """);
-            String escolha = sc.next();
-            do {
-                if (escolha.equals("t")){
-                    System.out.println("Informe um novo Titulo:");
-    //                String novo = sc.next();
-                    DadosLivros.getDataLivro().put(sc.next(),DadosLivros.getDataLivro().remove(buscar)); // Esse linha seria para remover a chave antiga e deixar os valores dentro da chave nova.
-                    System.out.println("Titulo alterado com sucesso !!!");
-                }else if (escolha.equals("a")){
-                    System.out.println("Informe um novo(a) Autor(a):");
-                    String novo = sc.next();
-                    DadosLivros.getDataLivro().get(buscar).set(0,novo);
-                    System.out.println("Nome do Autor alterado com sucesso !!!");
-                }else if (escolha.equals("g")) {
-                    System.out.println("Informe um novo Genêro:");
-                    String novo = sc.next();
-                    DadosLivros.getDataLivro().get(buscar).set(1,novo);
-                    System.out.println("Gênero alterado com sucesso !!!");
-                }else if (escolha.equals("y")){
-                    System.out.println("Informe um novo Ano:");
-                    String novo = sc.next();
-                    DadosLivros.getDataLivro().get(buscar).set(3,novo);
-                    System.out.println("Ano alterado com sucesso !!!");
-                }else if (escolha.equals("q")) {
-                    System.out.println("Informe uma nova Quantidade:");
-                    String novo = sc.next();
-                    DadosLivros.getDataLivro().get(buscar).set(4,novo);
-                    System.out.println("Quatidade alterado com sucesso !!!");
-                }else {
-                    System.out.println("Digito desconhecido, tente novamente");
+                System.out.println("""
+                        O que voce deseja alterar nos dados do livro:
+                        [t] - Titulo
+                        [a] - Autor
+                        [g] - Genero
+                        [y] - Ano
+                        [q] - Quantidade
+                        """);
+                String escolha = sc.next();
+
+                switch (escolha) {
+                    case "t" -> {
+                        System.out.println("Informe um novo Titulo:");
+                        String novoTitulo = sc.next();
+                        DadosLivros.getDataLivro().put(novoTitulo, DadosLivros.getDataLivro().remove(buscar));
+                        System.out.println("Titulo alterado com sucesso !!!");
+                    }
+                    case "a" -> {
+                        System.out.println("Informe um novo(a) Autor(a):");
+                        DadosLivros.getDataLivro().get(buscar).set(0, sc.next());
+                        System.out.println("Nome do Autor alterado com sucesso !!!");
+                    }
+                    case "g" -> {
+                        System.out.println("Informe um novo Genêro:");
+                        DadosLivros.getDataLivro().get(buscar).set(1, sc.next());
+                        System.out.println("Gênero alterado com sucesso !!!");
+                    }
+                    case "y" -> {
+                        System.out.println("Informe um novo Ano:");
+                        DadosLivros.getDataLivro().get(buscar).set(3, sc.next());
+                        System.out.println("Ano alterado com sucesso !!!");
+                    }
+                    case "q" -> {
+                        System.out.println("Informe uma nova Quantidade:");
+                        DadosLivros.getDataLivro().get(buscar).set(4, sc.next());
+                        System.out.println("Quantidade alterada com sucesso !!!");
+                    }
+                    default -> {
+                        System.out.println("Digito desconhecido, tente novamente");
+                        editar();
+                    }
                 }
-            } while (escolha.equals("t") || escolha.equals("a") || escolha.equals("g") || escolha.equals("y") || escolha.equals("q"));
+
+                System.out.println("""
+                        Voce desejar alterar mais algum dado ?
+                        [s] - Sim
+                        [n] - Não
+                        """);
+                String resp = sc.next();
+                if(resp.equalsIgnoreCase("s")) editar();
+                else if(resp.equalsIgnoreCase("n")) return;
+                else System.out.println("Digito não reconhecido, tente novamente mais tarde.");
+            }
         }
     }
 
@@ -218,11 +245,10 @@ public class Biblioteca extends Cadastrar {
 
         int tentativa = 1;
         for(String buscar : DadosLivros.getDataLivro().keySet()){
-            if(Integer.parseInt(DadosLivros.getDataLivro().get(buscar).get(2)) >= 1){
+            if(Integer.parseInt(DadosLivros.getDataLivro().get(buscar).get(4)) >= 1){
                 if(DadosLivros.getDataLivro().get(buscar).get(2).equals(codigo)) {
                     int qtd = Integer.parseInt(DadosLivros.getDataLivro().get(buscar).get(4))-1;
-                    DadosLivros.getDataLivro().get(buscar).set(2,String.valueOf(qtd)); // novo valor sendo alterado no indice da quantidade
-                    System.out.println("Livro Disponivel para emprestimo !!!");
+                    DadosLivros.getDataLivro().get(buscar).set(4,String.valueOf(qtd)); // novo valor sendo alterado no indice da quantidade
                     System.out.printf("""
                             ==================================================
                                              RECIBO DE EMPRÉSTIMO
@@ -253,8 +279,8 @@ public class Biblioteca extends Cadastrar {
                             ==================================================
                             """,
                             DadosUsers.getDataPessoa().get(CadUsuario.getEmailUsuario()).getFirst(),
-                            LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")),
-                            DadosLivros.getDataLivro().get(buscar),
+                            LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy - HH:mm")),
+                            buscar,
                             DadosLivros.getDataLivro().get(buscar).get(0),
                             DadosLivros.getDataLivro().get(buscar).get(1),
                             LocalDate.now().plusDays(7).format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
@@ -267,17 +293,20 @@ public class Biblioteca extends Cadastrar {
                             [y] - Sim
                             [n] - Não
                             """);
-                    if (sc.next().equals("y")) emprestimo();
-                    else break;
+                    if (sc.next().equals("y")) {
+                        emprestimo();
+                        break;
+                    }else break;
                 }else {tentativa++;}
-            } else if (Integer.parseInt(DadosLivros.getDataLivro().get(buscar).get(2)) == 0 && DadosLivros.getDataLivro().get(buscar).get(2).equals(codigo)) {
-                System.out.println("""
-                        Livro indiposnivel no Acervo !!!
+            }else if (Integer.parseInt(DadosLivros.getDataLivro().get(buscar).get(4)) == 0 && DadosLivros.getDataLivro().get(buscar).get(2).equals(codigo)) {
+                System.out.printf("""
+                        O livro: %s - não está disponivel para emprestimo.
                         
                         Deseja inserir outro codigo ?
                         [y] - Sim
                         [n] - Não
-                        """);
+                        
+                        """,buscar);
                 if (sc.next().equals("y")) emprestimo();
                 else break;
             }else {

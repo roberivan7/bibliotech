@@ -10,7 +10,17 @@ public class CadUsuario extends Cadastrar{
             "Roberivan",
             "admin@bibliotech.com",
             "@Admin321",
-            "12345678910"
+            "12345678910",
+            DadosUsers.nivelAcesso.ROOT
+
+    );
+
+    DadosUsers user = new DadosUsers(
+            "Ivan",
+            "ivan@email.com",
+            "ivan123",
+            "12345678910",
+            DadosUsers.nivelAcesso.USER
     );
 
     private static String emailUsuario;
@@ -27,6 +37,7 @@ public class CadUsuario extends Cadastrar{
         if (DadosUsers.getDataPessoa().containsKey(email)){
             System.out.println("Esse email já está cadastro no nosso sitema, tente fazer o login.");
             Autenticator.autenticacao();
+            return;
         }
         emailUsuario = email; //Essa variavel representará o usuario ativo no sistema
 

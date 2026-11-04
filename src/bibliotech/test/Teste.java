@@ -1,10 +1,11 @@
 package bibliotech.test;
+import java.util.Scanner;
+
 import bibliotech.cadastro.Biblioteca;
 import org.w3c.dom.ls.LSOutput;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Scanner;
 
 public class Teste {
     static void main() {

@@ -1,7 +1,8 @@
 package bibliotech.validator;
+import java.util.Scanner;
+
 import bibliotech.armazenamento.*;
 import bibliotech.cadastro.CadUsuario;
-import java.util.Scanner;
 
 public class Autenticator {
 
@@ -19,17 +20,18 @@ public class Autenticator {
             String senha = sc.next();
             if (verificarUserSenha(senha,email)){
                 System.out.println("Login realizado com sucesso!");
-                CadUsuario.setEmailUsuario(email);
+                CadUsuario.setEmailUsuario(email); // Aqui o sistema consigue verificar qual é o usuario ativo no sistema.
                 System.out.println("Seja bem-vindo(a) Sr(a) " + DadosUsers.getDataPessoa().get(email).getFirst() + " a Bibliotech !");
             }else{
                 System.out.println("Senha Invalida, tente novamente !!!");
                 for (int i = 0; i < 2; i++) {
                     System.out.println("Informe a senha:\n\n Esqueceu a Senha ? -> Clique 'A'");
-                    String senha2 = sc.next().toLowerCase();
+                    String senha2 = sc.next();
 
                     if(verificarUserSenha(senha2,email)){
                         System.out.println("Seja bem-vindo(a) Sr(a) " + DadosUsers.getDataPessoa().get(email).getFirst() + " a Bibliotech !");
                         CadUsuario.setEmailUsuario(email);
+                        break;
                     }else if(senha2.equals("a")){
                         recuperarSenha();
                         break;
