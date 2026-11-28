@@ -1,20 +1,18 @@
 package bibliotech.cadastro;
 
-import java.util.*;
 import bibliotech.armazenamento.DadosLivros;
 import bibliotech.armazenamento.DadosUsers;
-import bibliotech.menu.Menu;
-
+import bibliotech.validator.Autenticator;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.*;
 
 public class Biblioteca extends Cadastrar {
 
     public enum statusLivro {
-        EMPRESTADO,
+        INDISPONIVEL,
         DISPONIVEL,
-        EM_FALTA
     }
 
     public enum Genero {
@@ -64,14 +62,17 @@ public class Biblioteca extends Cadastrar {
             for (int i = 0; i < DadosLivros.getDataLivro().size(); i++) {
                 System.out.printf(formato,i,nameBook.get(i),DadosLivros.getDataLivro().get(nameBook.get(i)).getFirst(),DadosLivros.getDataLivro().get(nameBook.get(i)).get(1),DadosLivros.getDataLivro().get(nameBook.get(i)).get(2),DadosLivros.getDataLivro().get(nameBook.get(i)).get(3),DadosLivros.getDataLivro().get(nameBook.get(i)).get(4),Integer.parseInt(DadosLivros.getDataLivro().get(nameBook.get(i)).get(4)) == 0 ? "Indisponível":"Disponível");
             }
-            System.out.println("""
-                                  
-                    --------- Solicitar Empretismo ---------
-                    [y] - Sim
-                    [n] - Não
-                    ----------------------------------------
-                    
-                    """);
+
+            if(Autenticator.nivelAcesso(CadUsuario.getEmailUsuario()).equals("USER")){
+                System.out.println("""
+                                      
+                        --------- Solicitar Empretismo ---------
+                        [y] - Sim
+                        [n] - Não
+                        ----------------------------------------
+                        
+                        """);
+            }
             String choice = sc.next().toLowerCase();
 
             if (choice.equals("y")) emprestimo();
@@ -313,5 +314,38 @@ public class Biblioteca extends Cadastrar {
                 System.out.println("Livro");
             }
         }
+    }
+
+    public static void FichaTecnica(){
+        /* nesse ficha deve conter todas as informações do livro sobre */
+        System.out.print("Confirme somente o ISBN do livro que você deseja: ");
+        // falta fazer a procura do ISBN do livro.
+        
+        System.out.printf("""
+            ╔══════════════════════════════════════════════════════════════════╗
+            ║                 BIBLIOTECH  ·  DETALHES DO LIVRO                 ║
+            ╟──────────────────────────────────────────────────────────────────╢
+            ║ JAVA: COMO PROGRAMAR                                             ║
+            ║ Paul Deitel e Harvey Deitel                                      ║
+            ║ [ Tecnologia ]                                                   ║
+            ║                                                                  ║
+            ║ ▸ INTRODUÇÃO                                                     ║
+            ║   Livro completo para aprender Java do básico à orientação a     ║
+            ║   objetos, com exemplos práticos e exercícios.                   ║
+            ║                                                                  ║
+            ║ ▸ INFORMAÇÕES                                                    ║
+            ║   ISBN .................. 978-8543004792                         ║
+            ║   Editora ............... Pearson                                ║
+            ║   Ano ................... 2016                                   ║
+            ║   Exemplares ............ 3 no acervo                            ║
+            ║                                                                  ║
+            ║ ▸ DISPONIBILIDADE                                                ║
+            ║   ● INDISPONÍVEL NO MOMENTO                                      ║
+            ║   Exemplares livres ..... 0 de 3                                 ║
+            ║   Previsão de retorno ... 01/12/2026                             ║
+            ╟──────────────────────────────────────────────────────────────────╢
+            ║ Reservas e empréstimos: somente com o bibliotecário.             ║
+            ╚══════════════════════════════════════════════════════════════════╝
+                """);
     }
 }

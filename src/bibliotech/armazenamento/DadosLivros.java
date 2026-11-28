@@ -1,7 +1,6 @@
 package bibliotech.armazenamento;
 
 import bibliotech.cadastro.Biblioteca;
-
 import java.util.*;
 
 public class DadosLivros {
@@ -11,31 +10,60 @@ public class DadosLivros {
     public static HashMap<String, ArrayList<String>> getDataLivro(){return dataLivro;}
 
     public static void buscarLivro(String livro){
-        for (String buscar: dataLivro.keySet()){
-            if (livro.equals(buscar)){
-            // Buscar por autor
-                System.out.println("Autor: "+buscar);
-                System.out.println("Título: "+dataLivro.get(buscar).get(0));
-                System.out.println("Genero: "+dataLivro.get(buscar).get(1));
-                System.out.println("Codigo: "+dataLivro.get(buscar).get(2));
-                System.out.println("Ano: "+dataLivro.get(buscar).get(3));
-                System.out.println("Quantidade: "+dataLivro.get(buscar).get(4));
-                System.out.println("Status: "+(Integer.parseInt(dataLivro.get(buscar).get(4)) == 0 ? "Indisponível":"Disponível")+"\n"); // Aqui o valor do hashmap foi convertido de string para int, para conseguir fazer a operação lógica
-                System.out.println(" ----------------- \n\n");
-            }else if(dataLivro.get(buscar).contains(livro)){
-            // Buscar por Genero, Codigo, Titulo e Ano
-                System.out.println("Autor: "+buscar);
-                System.out.println("Título: "+dataLivro.get(buscar).get(0));
-                System.out.println("Genero: "+dataLivro.get(buscar).get(1));
-                System.out.println("Codigo: "+dataLivro.get(buscar).get(2));
-                System.out.println("Ano: "+dataLivro.get(buscar).get(3));
-                System.out.println("Quantidade: "+dataLivro.get(buscar).get(4));
-                System.out.println("Status: "+(Integer.parseInt(dataLivro.get(buscar).get(4)) == 0 ? "Indisponível":"Disponíve")+"\n"); // Aqui o valor do hashmap foi convertido de string para int, para conseguir fazer a operação lógica
-                System.out.println(" ----------------- \n\n");
-            }else{
-                System.out.println("Livro não cadastrado !!!");
+        Scanner sc = new Scanner(System.in);
+
+        String resp;
+        do{
+            for (String buscar: dataLivro.keySet()){
+                if (livro.equalsIgnoreCase(buscar) || livro.contains(buscar)){
+                // Buscar por titulo
+                    System.out.println("Título: "+buscar);
+                    System.out.println("Autor: "+dataLivro.get(buscar).get(0));
+                    System.out.println("Genero: "+dataLivro.get(buscar).get(1));
+                    System.out.println("Codigo: "+dataLivro.get(buscar).get(2));
+                    System.out.println("Ano: "+dataLivro.get(buscar).get(3));
+                    System.out.println("Quantidade: "+dataLivro.get(buscar).get(4));
+                    System.out.println("Status: "+(Integer.parseInt(dataLivro.get(buscar).get(4)) == 0 ? "Indisponível":"Disponível")+"\n"); // Aqui o valor do hashmap foi convertido de string para int, para conseguir fazer a operação lógica
+                    System.out.println(" ----------------- \n\n");
+
+                    System.out.println("""
+                    ======================================================
+                        Voce deseja verificar a ficha tecnica do Livro ?
+                        [s] - Sim
+                        [n] - Não
+                    ======================================================
+                        
+                        """);
+                        resp = sc.next();
+                        if(resp.equalsIgnoreCase("s")) {
+                            Biblioteca.FichaTecnica();
+                            return;
+                        }
+                }else if(dataLivro.get(buscar).contains(livro)){
+                // Buscar por Genero, Codigo, Titulo e Ano
+                    System.out.println("Autor: "+buscar);
+                    System.out.println("Título: "+dataLivro.get(buscar).get(0));
+                    System.out.println("Genero: "+dataLivro.get(buscar).get(1));
+                    System.out.println("Codigo: "+dataLivro.get(buscar).get(2));
+                    System.out.println("Ano: "+dataLivro.get(buscar).get(3));
+                    System.out.println("Quantidade: "+dataLivro.get(buscar).get(4));
+                    System.out.println("Status: "+(Integer.parseInt(dataLivro.get(buscar).get(4)) == 0 ? "Indisponível":"Disponíve")+"\n"); // Aqui o valor do hashmap foi convertido de string para int, para conseguir fazer a operação lógica
+                    System.out.println(" ----------------- \n\n");
+                }else{
+                    System.out.println("Livro não cadastrado !!!");
+                }
             }
-        }
+
+            System.out.println("""
+            --------------------------------------------------------    
+                Você deseja realizar mais um consultar no acervo ?
+                    [s] - Sim 
+                    [n] - Não
+            ---------------------------------------------------------    
+                    
+                """);
+            resp = sc.next();
+        }while(resp.equalsIgnoreCase("s"));
     }
 
     public static void livrosAcervo(){
