@@ -54,7 +54,7 @@ public class Biblioteca extends Cadastrar {
                 System.out.println("!!!! Volte Mais Tarde !!!!");
             }
         }else {
-            String formato = "%-4s | %-22s | %-28s | %-12s | %-8s | %-5s | %-10s | %-12s%n";
+                String formato = "%-4s | %-22s | %-28s | %-12s | %-8s | %-5s | %-10s | %-12s%n";
 
             System.out.printf(formato, "ID", "Título", "Autor", "Gênero", "Código", "Ano", "Quantidade", "Status");
             System.out.println("-".repeat(120));
