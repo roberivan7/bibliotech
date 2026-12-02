@@ -1,8 +1,8 @@
-package bibliotech.validator;
+package validator;
 import java.util.Scanner;
 
-import bibliotech.armazenamento.*;
-import bibliotech.cadastro.CadUsuario;
+import armazenamento.*;
+import cadastro.CadUsuario;
 
 public class Autenticator {
 

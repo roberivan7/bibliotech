@@ -1,4 +1,4 @@
-package bibliotech.cadastro;
+package cadastro;
 
 public abstract class Cadastrar {
     public void remover(){};

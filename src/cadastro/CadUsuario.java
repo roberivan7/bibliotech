@@ -1,8 +1,8 @@
-package bibliotech.cadastro;
+package cadastro;
 
 import java.util.*;
-import bibliotech.armazenamento.*;
-import bibliotech.validator.*;
+import armazenamento.*;
+import validator.*;
 
 public class CadUsuario extends Cadastrar{
 
@@ -96,6 +96,69 @@ public class CadUsuario extends Cadastrar{
             System.out.println("Opção Invalida !!!");
             System.out.println("Tente novamente !!!");
             remover();
+        }
+    }
+
+    @Override
+    public void editar() {
+        Scanner sc = new Scanner(System.in);
+
+        while (true) {
+            DadosUsers.fichaUser(emailUsuario); // mostra a ficha do usuario ativo
+            System.out.println("""
+                    [c] - Confirmar (os dados estão corretos)
+                    [n] - Alterar Nome
+                    [e] - Alterar E-mail
+                    [p] - Alterar CPF
+                    [s] - Alterar Senha
+                    """);
+            String escolha = sc.nextLine().trim().toLowerCase();
+
+            switch (escolha) {
+                case "c" -> {
+                    System.out.println("Dados confirmados !!!");
+                    return;
+                }
+                case "n" -> {
+                    System.out.println("Informe o novo nome:");
+                    DadosUsers.getDataPessoa().get(emailUsuario).set(0, sc.nextLine().trim());
+                    System.out.println("Nome alterado com sucesso !!!");
+                }
+                case "e" -> {
+                    System.out.println("Informe o novo e-mail:");
+                    String novoEmail = sc.nextLine().trim();
+                    if (DadosUsers.getDataPessoa().containsKey(novoEmail)) {
+                        System.out.println("Esse e-mail já está cadastrado no sistema !!!");
+                    } else {
+                        // o email é a chave do HashMap: remove a chave antiga e coloca os dados na nova
+                        DadosUsers.getDataPessoa().put(novoEmail, DadosUsers.getDataPessoa().remove(emailUsuario));
+                        emailUsuario = novoEmail; // atualiza o usuario ativo
+                        System.out.println("E-mail alterado com sucesso !!!");
+                    }
+                }
+                case "p" -> {
+                    System.out.println("Informe o novo CPF:\nObs: não insira traço (-) nem ponto (.)");
+                    DadosUsers.getDataPessoa().get(emailUsuario).set(2, sc.nextLine().trim());
+                    System.out.println("CPF alterado com sucesso !!!");
+                }
+                case "s" -> {
+                    System.out.println("Informe a senha atual:");
+                    if (!DadosUsers.getDataPessoa().get(emailUsuario).get(1).equals(sc.nextLine().trim())) {
+                        System.out.println("Senha atual incorreta !!!");
+                    } else {
+                        System.out.println("Informe a nova senha:");
+                        String novaSenha = sc.nextLine().trim();
+                        System.out.println("Confirme a nova senha:");
+                        if (novaSenha.equals(sc.nextLine().trim())) {
+                            DadosUsers.getDataPessoa().get(emailUsuario).set(1, novaSenha);
+                            System.out.println("Senha alterada com sucesso !!!");
+                        } else {
+                            System.out.println("As senhas não se coincidem, tente novamente !!!");
+                        }
+                    }
+                }
+                default -> System.out.println("Opção inválida, tente novamente !!!");
+            }
         }
     }
 

@@ -1,4 +1,4 @@
-package bibliotech.cadastro;
+package cadastro;
 
 public class ModificarAcervo {
     public static void pegarLivro(){

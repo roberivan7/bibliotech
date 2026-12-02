@@ -1,12 +1,12 @@
-package bibliotech.cadastro;
+package cadastro;
 
-import bibliotech.armazenamento.DadosLivros;
-import bibliotech.armazenamento.DadosUsers;
-import bibliotech.validator.Autenticator;
+import armazenamento.DadosLivros;
+import armazenamento.DadosUsers;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
+import validator.Autenticator;
 
 public class Biblioteca extends Cadastrar {
 
@@ -52,7 +52,7 @@ public class Biblioteca extends Cadastrar {
                 System.out.println("!!!! Volte Mais Tarde !!!!");
             }
         }else {
-                String formato = "%-4s | %-22s | %-28s | %-12s | %-8s | %-5s | %-10s | %-12s%n";
+            String formato = "%-4s | %-22s | %-28s | %-12s | %-8s | %-5s | %-10s | %-12s%n";
 
             System.out.printf(formato, "ID", "Título", "Autor", "Gênero", "Código", "Ano", "Quantidade", "Status");
             System.out.println("-".repeat(120));
@@ -316,36 +316,62 @@ public class Biblioteca extends Cadastrar {
         }
     }
 
-    public static void FichaTecnica(){
-        /* nesse ficha deve conter todas as informações do livro sobre */
-        System.out.print("Confirme somente o ISBN do livro que você deseja: ");
-        // falta fazer a procura do ISBN do livro.
-        
+    public static void fichaTecnica(String titulo){
+    // key - Titulo | 0 - Autor | 1 - Genero | 2 - codigo | 3 - Ano | 4 - Quantidade
+
         System.out.printf("""
             ╔══════════════════════════════════════════════════════════════════╗
             ║                 BIBLIOTECH  ·  DETALHES DO LIVRO                 ║
             ╟──────────────────────────────────────────────────────────────────╢
-            ║ JAVA: COMO PROGRAMAR                                             ║
-            ║ Paul Deitel e Harvey Deitel                                      ║
-            ║ [ Tecnologia ]                                                   ║
-            ║                                                                  ║
-            ║ ▸ INTRODUÇÃO                                                     ║
-            ║   Livro completo para aprender Java do básico à orientação a     ║
-            ║   objetos, com exemplos práticos e exercícios.                   ║
-            ║                                                                  ║
+            ║   %-40s                                                          ║
+            ║   %-38s                                                          ║
+            ║   [ %-10s ]                                                      ║
+            ║                                                                  ║                                                                  ║
             ║ ▸ INFORMAÇÕES                                                    ║
-            ║   ISBN .................. 978-8543004792                         ║
-            ║   Editora ............... Pearson                                ║
-            ║   Ano ................... 2016                                   ║
-            ║   Exemplares ............ 3 no acervo                            ║
+            ║   ISBN .................. %-6s                                   ║
+            ║   Ano ................... %-4s                                   ║
+            ║   Quantidade ............ %-4s                                   ║
             ║                                                                  ║
             ║ ▸ DISPONIBILIDADE                                                ║
-            ║   ● INDISPONÍVEL NO MOMENTO                                      ║
-            ║   Exemplares livres ..... 0 de 3                                 ║
-            ║   Previsão de retorno ... 01/12/2026                             ║
+            ║   ● %-40s NO MOMENTO                                             ║
+            ║                                                                  ║
             ╟──────────────────────────────────────────────────────────────────╢
-            ║ Reservas e empréstimos: somente com o bibliotecário.             ║
+            ║ Reservas e empréstimos: somente com o statu disponivel.          ║
             ╚══════════════════════════════════════════════════════════════════╝
-                """);
+                """,
+                titulo,
+                DadosLivros.getDataLivro().get(titulo).get(0),
+                DadosLivros.getDataLivro().get(titulo).get(1),
+                DadosLivros.getDataLivro().get(titulo).get(2),
+                DadosLivros.getDataLivro().get(titulo).get(3),
+                DadosLivros.getDataLivro().get(titulo).get(4),
+                Integer.parseInt(DadosLivros.getDataLivro().get(titulo).get(4)) == 0 ? "Indisponível":"Disponível");
+
+                /* @@@@@@@@@@@@@@@@@@@@ Layout Original (caso precise) @@@@@@@@@@@@@@@@@@@@
+                    ╔══════════════════════════════════════════════════════════════════╗
+                    ║                 BIBLIOTECH  ·  DETALHES DO LIVRO                 ║
+                    ╟──────────────────────────────────────────────────────────────────╢
+                    ║ JAVA: COMO PROGRAMAR                                             ║
+                    ║ Paul Deitel e Harvey Deitel                                      ║
+                    ║ [ Tecnologia ]                                                   ║
+                    ║                                                                  ║
+                    ║ ▸ INTRODUÇÃO                                                     ║
+                    ║   Livro completo para aprender Java do básico à orientação a     ║
+                    ║   objetos, com exemplos práticos e exercícios.                   ║
+                    ║                                                                  ║
+                    ║ ▸ INFORMAÇÕES                                                    ║
+                    ║   ISBN .................. 978-8543004792                         ║
+                    ║   Editora ............... Pearson                                ║
+                    ║   Ano ................... 2016                                   ║
+                    ║   Exemplares ............ 3 no acervo                            ║
+                    ║                                                                  ║
+                    ║ ▸ DISPONIBILIDADE                                                ║
+                    ║   ● INDISPONÍVEL NO MOMENTO                                      ║
+                    ║   Exemplares livres ..... 0 de 3                                 ║
+                    ║   Previsão de retorno ... 01/12/2026                             ║
+                    ╟──────────────────────────────────────────────────────────────────╢
+                    ║ Reservas e empréstimos: somente com o bibliotecário.             ║
+                    ╚══════════════════════════════════════════════════════════════════╝
+                */
     }
 }

@@ -1,9 +1,8 @@
-package bibliotech;
-import bibliotech.armazenamento.DadosLivros;
-import bibliotech.armazenamento.DadosUsers;
-import bibliotech.menu.*;
-import bibliotech.cadastro.*;
-import bibliotech.validator.*;
+import armazenamento.DadosLivros;
+import armazenamento.DadosUsers;
+import menu.*;
+import cadastro.*;
+import validator.*;
 
 public class App {
     public static void main(String[] args) {

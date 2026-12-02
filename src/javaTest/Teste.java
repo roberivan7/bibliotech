@@ -1,7 +1,7 @@
-package bibliotech.test;
+package javaTest;
 import java.util.Scanner;
 
-import bibliotech.cadastro.Biblioteca;
+import cadastro.Biblioteca;
 import org.w3c.dom.ls.LSOutput;
 
 import java.util.ArrayList;

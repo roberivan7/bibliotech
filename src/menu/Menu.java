@@ -1,11 +1,10 @@
-package bibliotech.menu;
+package menu;
 import java.util.Scanner;
 
 import java.util.InputMismatchException;
-import bibliotech.*;
-import bibliotech.cadastro.Biblioteca;
-import bibliotech.cadastro.CadUsuario;
-import bibliotech.validator.Autenticator;
+import cadastro.Biblioteca;
+import cadastro.CadUsuario;
+import validator.Autenticator;
 
 public class Menu {
     public static void menuPrincipal() {

@@ -1,6 +1,6 @@
-package bibliotech.armazenamento;
+package armazenamento;
 
-import bibliotech.cadastro.Biblioteca;
+import cadastro.Biblioteca;
 import java.util.*;
 
 public class DadosLivros {
@@ -36,7 +36,7 @@ public class DadosLivros {
                         """);
                         resp = sc.next();
                         if(resp.equalsIgnoreCase("s")) {
-                            Biblioteca.FichaTecnica();
+                            Biblioteca.fichaTecnica(buscar);
                             return;
                         }
                 }else if(dataLivro.get(buscar).contains(livro)){
